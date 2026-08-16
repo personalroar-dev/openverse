@@ -1,0 +1,217 @@
+/* 3DS browser: 320x240 per screen, very limited CSS support. Keep it flat. */
+html, body {
+	background: #f2f2f2;
+	color: #4b4b4b;
+	font-family: sans-serif;
+	font-size: 13px;
+	margin: 0;
+	padding: 0;
+	width: 320px;
+}
+
+a {
+	color: #2b8fd0;
+	text-decoration: none;
+}
+
+#header {
+	background: #82c73b;
+	color: #ffffff;
+	overflow: hidden;
+	padding: 4px 6px;
+}
+
+.header-logo {
+	color: #ffffff;
+	float: left;
+	font-weight: bold;
+}
+
+.header-name {
+	float: right;
+	font-size: 11px;
+}
+
+#content {
+	padding: 6px;
+}
+
+#tabbar {
+	background: #e2e2e2;
+	border-top: 1px solid #c6c6c6;
+	overflow: hidden;
+	padding: 4px 0;
+	text-align: center;
+}
+
+#tabbar a {
+	display: inline-block;
+	padding: 4px 8px;
+}
+
+.page-title {
+	font-size: 15px;
+	margin: 4px 0;
+}
+
+.section-title {
+	font-size: 13px;
+	margin: 10px 0 4px;
+}
+
+.notice {
+	background: #fff8dd;
+	border: 1px solid #e8d9a0;
+	padding: 4px;
+}
+
+.notice.error {
+	background: #ffe9e9;
+	border-color: #e8a0a0;
+}
+
+.empty {
+	color: #9a9a9a;
+	text-align: center;
+}
+
+.post {
+	background: #ffffff;
+	border: 1px solid #d6d6d6;
+	margin-bottom: 6px;
+	padding: 6px;
+}
+
+.post-head .mii {
+	background: #eeeeee;
+	height: 32px;
+	vertical-align: middle;
+	width: 32px;
+}
+
+.mii.large {
+	height: 48px;
+	width: 48px;
+}
+
+.screen-name {
+	font-weight: bold;
+	margin-left: 4px;
+}
+
+.post-meta {
+	color: #9a9a9a;
+	font-size: 11px;
+}
+
+.post-body {
+	line-height: 1.35;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+.post-body.hidden {
+	display: none;
+}
+
+.spoiler {
+	background: #4b4b4b;
+	color: #ffffff;
+	padding: 4px;
+	text-align: center;
+}
+
+.painting, .screenshot {
+	border: 1px solid #d6d6d6;
+	display: block;
+	margin-top: 4px;
+	max-width: 300px;
+}
+
+.button, .yeah-button {
+	background: #f6f6f6;
+	border: 1px solid #c6c6c6;
+	color: #4b4b4b;
+	display: inline-block;
+	font-size: 12px;
+	padding: 4px 8px;
+}
+
+.button.primary {
+	background: #82c73b;
+	border-color: #6ba62f;
+	color: #ffffff;
+}
+
+.yeah-button.on {
+	background: #ff9d2e;
+	border-color: #e4842a;
+	color: #ffffff;
+}
+
+.community-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.community-list li {
+	background: #ffffff;
+	border: 1px solid #d6d6d6;
+	margin-bottom: 4px;
+	padding: 6px;
+}
+
+.tabs {
+	list-style: none;
+	margin: 6px 0;
+	overflow: hidden;
+	padding: 0;
+}
+
+.tabs li {
+	float: left;
+	margin-right: 4px;
+}
+
+.tabs li a {
+	background: #f6f6f6;
+	border: 1px solid #d6d6d6;
+	display: block;
+	padding: 3px 8px;
+}
+
+.tabs li.active a {
+	background: #82c73b;
+	border-color: #6ba62f;
+	color: #ffffff;
+}
+
+.compose {
+	background: #ffffff;
+	border: 1px solid #d6d6d6;
+	padding: 6px;
+}
+
+.compose textarea, .compose input[type="text"] {
+	border: 1px solid #c6c6c6;
+	font-family: inherit;
+	font-size: 13px;
+	width: 290px;
+}
+
+.compose-row {
+	margin: 4px 0;
+}
+
+.error-page {
+	background: #ffffff;
+	border: 1px solid #d6d6d6;
+	padding: 10px;
+	text-align: center;
+}
+
+.error-code {
+	color: #9a9a9a;
+	font-size: 11px;
+}

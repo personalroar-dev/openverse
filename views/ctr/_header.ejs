@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=320">
+<title><%= typeof title === 'string' ? title : 'Openverse' %></title>
+<link rel="stylesheet" href="/css/ctr.css">
+</head>
+<body>
+<div id="header">
+	<a class="header-logo" href="/">Openverse</a>
+	<span class="header-name"><%= user ? user.screen_name : 'Guest' %></span>
+</div>
+<div id="content">

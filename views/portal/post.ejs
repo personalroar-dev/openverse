@@ -1,0 +1,16 @@
+<%- include('_header') %>
+<%- include('_post', { post: post }) %>
+<h2 class="section-title">Comments</h2>
+<% if (replies.length === 0) { %><p class="empty">No comments yet.</p><% } %>
+<% replies.forEach(function (reply) { %>
+	<%- include('_post', { post: reply }) %>
+<% }); %>
+<% if (user) { %>
+<form class="compose" method="post" action="/posts/<%= post.id %>/replies">
+	<textarea name="body" rows="3" maxlength="2000" placeholder="Write a comment"></textarea>
+	<canvas id="drawing" width="320" height="120"></canvas>
+	<input type="hidden" name="painting" id="painting">
+	<button class="button primary" type="submit" onclick="attachDrawing()">Comment</button>
+</form>
+<% } %>
+<%- include('_footer') %>

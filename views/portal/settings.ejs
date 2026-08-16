@@ -1,0 +1,20 @@
+<%- include('_header') %>
+<h1 class="page-title">Profile Settings</h1>
+<form class="compose" method="post" action="/settings">
+	<div class="compose-row">
+		<label for="screen_name">Nickname</label>
+		<input id="screen_name" type="text" name="screen_name" maxlength="32" value="<%= profile.screen_name %>">
+	</div>
+	<div class="compose-row">
+		<label for="bio">Profile comment</label>
+		<textarea id="bio" name="bio" rows="3" maxlength="480"><%= profile.bio %></textarea>
+	</div>
+	<button class="button primary" type="submit">Save</button>
+</form>
+<h2 class="section-title">Following</h2>
+<ul class="community-list">
+	<% following.forEach(function (followed) { %>
+	<li><a href="/users/<%= followed.pid %>"><%= followed.screen_name %></a></li>
+	<% }); %>
+</ul>
+<%- include('_footer') %>

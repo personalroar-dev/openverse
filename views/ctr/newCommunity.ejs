@@ -1,0 +1,15 @@
+<%- include('_header') %>
+<h1 class="page-title">Create a community</h1>
+<% if (typeof error === 'string') { %><p class="notice error"><%= error %></p><% } %>
+<form class="compose" method="post" action="/communities">
+	<div class="compose-row">
+		<label for="name">Name</label>
+		<input id="name" type="text" name="name" maxlength="60" required>
+	</div>
+	<div class="compose-row">
+		<label for="description">Description</label>
+		<textarea id="description" name="description" rows="3" maxlength="480"></textarea>
+	</div>
+	<button class="button primary" type="submit">Create</button>
+</form>
+<%- include('_footer') %>

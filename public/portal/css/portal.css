@@ -1,0 +1,352 @@
+/* Wii U browser: 854x480 gamepad, old WebKit. No flexbox, no CSS variables. */
+html, body {
+	margin: 0;
+	padding: 0;
+	background: #ececec;
+	color: #4b4b4b;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 15px;
+}
+
+a {
+	color: #2b8fd0;
+	text-decoration: none;
+}
+
+#header {
+	background: #f8f8f8;
+	border-bottom: 3px solid #82c73b;
+	height: 44px;
+	overflow: hidden;
+	padding: 0 12px;
+}
+
+.header-logo {
+	color: #82c73b;
+	float: left;
+	font-size: 22px;
+	font-weight: bold;
+	line-height: 44px;
+	margin-right: 20px;
+}
+
+.header-nav {
+	float: left;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.header-nav li {
+	float: left;
+}
+
+.header-nav li a {
+	color: #6b6b6b;
+	display: block;
+	line-height: 44px;
+	padding: 0 12px;
+}
+
+.header-user {
+	float: right;
+	line-height: 44px;
+}
+
+.header-guest {
+	color: #9a9a9a;
+}
+
+#content {
+	margin: 0 auto;
+	padding: 12px;
+	width: 800px;
+}
+
+#footer {
+	color: #9a9a9a;
+	padding: 12px;
+	text-align: center;
+}
+
+.page-title {
+	font-size: 20px;
+	margin: 6px 0 12px;
+}
+
+.section-title {
+	border-bottom: 1px solid #d6d6d6;
+	font-size: 16px;
+	margin: 18px 0 8px;
+	padding-bottom: 4px;
+}
+
+.notice {
+	background: #fff8dd;
+	border: 1px solid #e8d9a0;
+	border-radius: 4px;
+	padding: 8px;
+}
+
+.notice.error {
+	background: #ffe9e9;
+	border-color: #e8a0a0;
+}
+
+.empty {
+	color: #9a9a9a;
+	padding: 20px 0;
+	text-align: center;
+}
+
+.post {
+	background: #ffffff;
+	border: 1px solid #d6d6d6;
+	border-radius: 6px;
+	margin-bottom: 10px;
+	overflow: hidden;
+	padding: 10px;
+}
+
+.post-author {
+	float: left;
+	text-align: center;
+	width: 92px;
+}
+
+.post-main {
+	margin-left: 100px;
+}
+
+.mii {
+	background: #eeeeee;
+	border-radius: 50%;
+	display: block;
+	height: 64px;
+	margin: 0 auto 4px;
+	width: 64px;
+}
+
+.mii.large {
+	height: 96px;
+	width: 96px;
+}
+
+.screen-name {
+	color: #4b4b4b;
+	display: block;
+	font-size: 13px;
+	word-wrap: break-word;
+}
+
+.post-meta {
+	color: #9a9a9a;
+	font-size: 12px;
+	margin-bottom: 6px;
+}
+
+.platform-tag {
+	background: #e4e4e4;
+	border-radius: 3px;
+	margin-left: 6px;
+	padding: 1px 5px;
+}
+
+.topic-tag {
+	background: #f1f7e6;
+	border: 1px solid #cde3a3;
+	border-radius: 3px;
+	display: inline-block;
+	font-size: 12px;
+	margin-bottom: 6px;
+	padding: 2px 6px;
+}
+
+.post-body {
+	font-size: 16px;
+	line-height: 1.4;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+.post-body.hidden {
+	display: none;
+}
+
+.spoiler {
+	background: #4b4b4b;
+	border-radius: 4px;
+	color: #ffffff;
+	cursor: pointer;
+	padding: 8px;
+	text-align: center;
+}
+
+.painting, .screenshot {
+	background: #ffffff;
+	border: 1px solid #d6d6d6;
+	display: block;
+	margin-top: 8px;
+	max-width: 100%;
+}
+
+.post-actions {
+	margin-top: 8px;
+}
+
+.reply-link {
+	margin-left: 12px;
+}
+
+.button, .yeah-button {
+	background: #f6f6f6;
+	border: 1px solid #c6c6c6;
+	border-radius: 4px;
+	color: #4b4b4b;
+	cursor: pointer;
+	display: inline-block;
+	font-size: 14px;
+	padding: 6px 14px;
+}
+
+.button.primary {
+	background: #82c73b;
+	border-color: #6ba62f;
+	color: #ffffff;
+}
+
+.yeah-button.on {
+	background: #ff9d2e;
+	border-color: #e4842a;
+	color: #ffffff;
+}
+
+.community-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.community-list li {
+	background: #ffffff;
+	border: 1px solid #d6d6d6;
+	border-radius: 6px;
+	margin-bottom: 6px;
+	overflow: hidden;
+	padding: 8px;
+}
+
+.community-icon {
+	background: #eeeeee;
+	border-radius: 4px;
+	float: left;
+	height: 48px;
+	margin-right: 10px;
+	width: 48px;
+}
+
+.community-icon.large {
+	height: 80px;
+	width: 80px;
+}
+
+.community-name {
+	display: block;
+	font-size: 16px;
+	font-weight: bold;
+}
+
+.community-desc {
+	color: #7c7c7c;
+	font-size: 13px;
+}
+
+.community-header, .profile-header {
+	background: #ffffff;
+	border: 1px solid #d6d6d6;
+	border-radius: 6px;
+	margin-bottom: 12px;
+	overflow: hidden;
+	padding: 12px;
+}
+
+.community-info, .profile-info {
+	margin-left: 96px;
+}
+
+.profile-header .mii {
+	float: left;
+}
+
+.tabs {
+	list-style: none;
+	margin: 0 0 10px;
+	overflow: hidden;
+	padding: 0;
+}
+
+.tabs li {
+	float: left;
+	margin-right: 6px;
+}
+
+.tabs li a {
+	background: #f6f6f6;
+	border: 1px solid #d6d6d6;
+	border-radius: 4px;
+	display: block;
+	padding: 6px 14px;
+}
+
+.tabs li.active a {
+	background: #82c73b;
+	border-color: #6ba62f;
+	color: #ffffff;
+}
+
+.compose {
+	background: #ffffff;
+	border: 1px solid #d6d6d6;
+	border-radius: 6px;
+	margin-bottom: 12px;
+	padding: 12px;
+}
+
+.compose textarea, .compose input[type="text"] {
+	border: 1px solid #c6c6c6;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 15px;
+	padding: 6px;
+	width: 96%;
+}
+
+.compose-row {
+	margin: 8px 0;
+}
+
+.compose-row label {
+	display: inline-block;
+	width: 110px;
+}
+
+#drawing {
+	background: #ffffff;
+	border: 1px dashed #b6b6b6;
+	display: block;
+	margin-bottom: 6px;
+	touch-action: none;
+}
+
+.error-page {
+	background: #ffffff;
+	border: 1px solid #d6d6d6;
+	border-radius: 6px;
+	padding: 24px;
+	text-align: center;
+}
+
+.error-code {
+	color: #9a9a9a;
+	font-size: 13px;
+}

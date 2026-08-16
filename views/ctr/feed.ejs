@@ -1,0 +1,12 @@
+<%- include('_header') %>
+<h1 class="page-title"><%= title %></h1>
+<% if (guest) { %>
+<p class="notice">Browsing as a guest.</p>
+<% } else if (typeof isFallbackFeed !== 'undefined' && isFallbackFeed) { %>
+<p class="notice">Recent posts from everyone.</p>
+<% } %>
+<% if (posts.length === 0) { %><p class="empty">No posts yet.</p><% } %>
+<% posts.forEach(function (post) { %>
+	<%- include('_post', { post: post }) %>
+<% }); %>
+<%- include('_footer') %>

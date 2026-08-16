@@ -1,0 +1,14 @@
+<%- include('_header') %>
+<%- include('_post', { post: post }) %>
+<h2 class="section-title">Comments</h2>
+<% if (replies.length === 0) { %><p class="empty">No comments yet.</p><% } %>
+<% replies.forEach(function (reply) { %>
+	<%- include('_post', { post: reply }) %>
+<% }); %>
+<% if (user) { %>
+<form class="compose" method="post" action="/posts/<%= post.id %>/replies">
+	<textarea name="body" rows="3" maxlength="2000"></textarea>
+	<button class="button primary" type="submit">Comment</button>
+</form>
+<% } %>
+<%- include('_footer') %>

@@ -1,0 +1,25 @@
+<%- include('_header') %>
+<div class="profile-header">
+	<img class="mii large" src="<%= profile.mii_face_url || '/img/mii-placeholder.png' %>" alt="">
+	<div class="profile-info">
+		<h1 class="page-title"><%= profile.screen_name %></h1>
+		<p class="username">@<%= profile.username %></p>
+		<p class="bio"><%= profile.bio %></p>
+		<p class="profile-stats">
+			<%= stats.posts %> posts &middot; <%= stats.empathies %> Yeahs &middot;
+			<%= stats.following %> following &middot; <%= stats.followers %> followers
+		</p>
+	</div>
+	<% if (user && !isSelf) { %>
+	<button class="button follow-button" data-user="<%= profile.pid %>" onclick="toggleUserFollow(this)">
+		<%= following ? 'Unfollow' : 'Follow' %>
+	</button>
+	<% } %>
+	<% if (isSelf) { %><a class="button" href="/settings">Edit profile</a><% } %>
+</div>
+<h2 class="section-title">Posts</h2>
+<% if (posts.length === 0) { %><p class="empty">Nothing posted yet.</p><% } %>
+<% posts.forEach(function (post) { %>
+	<%- include('_post', { post: post }) %>
+<% }); %>
+<%- include('_footer') %>

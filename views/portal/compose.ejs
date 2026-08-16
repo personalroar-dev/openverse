@@ -1,0 +1,32 @@
+<%- include('_header') %>
+<h1 class="page-title"><%= title %></h1>
+<% if (typeof error === 'string') { %><p class="notice error"><%= error %></p><% } %>
+<form class="compose" method="post" action="<%= replyTo ? '/posts/' + replyTo.id + '/replies' : '/titles/' + community.id + '/posts' %>">
+	<textarea name="body" rows="5" maxlength="2000" placeholder="What's on your mind?"></textarea>
+	<div class="compose-row">
+		<label for="feeling">Feeling</label>
+		<select id="feeling" name="feeling_id">
+			<option value="0">Normal</option>
+			<option value="1">Happy</option>
+			<option value="2">Like</option>
+			<option value="3">Surprised</option>
+			<option value="4">Frustrated</option>
+			<option value="5">Puzzled</option>
+		</select>
+	</div>
+	<div class="compose-row">
+		<label for="topic">Topic tag</label>
+		<input id="topic" type="text" name="topic_tag" maxlength="60">
+	</div>
+	<div class="compose-row">
+		<label for="spoiler">Spoiler</label>
+		<input id="spoiler" type="checkbox" name="spoiler" value="1">
+	</div>
+	<div class="compose-row">
+		<canvas id="drawing" width="320" height="120"></canvas>
+		<input type="hidden" name="painting" id="painting">
+		<button type="button" class="button" onclick="clearDrawing()">Clear drawing</button>
+	</div>
+	<button class="button primary" type="submit" onclick="attachDrawing()">Post</button>
+</form>
+<%- include('_footer') %>
