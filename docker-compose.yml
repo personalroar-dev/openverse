@@ -1,0 +1,32 @@
+services:
+  openverse:
+    build: .
+    restart: unless-stopped
+    environment:
+      PORT: 8080
+      OPENVERSE_DATA_DIR: /data
+      DISCOVERY_HOST: ${DISCOVERY_HOST:-discovery.olv.nintendo.net}
+      API_HOST: ${API_HOST:-api.olv.nintendo.net}
+      PORTAL_HOST: ${PORTAL_HOST:-portal.olv.nintendo.net}
+      CTR_HOST: ${CTR_HOST:-ctr.olv.nintendo.net}
+      PUBLIC_SCHEME: ${PUBLIC_SCHEME:-https}
+      # Must match the secret used by the account server that mints service tokens.
+      SERVICE_TOKEN_SECRET: ${SERVICE_TOKEN_SECRET:?set SERVICE_TOKEN_SECRET in .env}
+      DEV_AUTH: ${DEV_AUTH:-false}
+    volumes:
+      - openverse-data:/data
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - openverse
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+
+volumes:
+  openverse-data:

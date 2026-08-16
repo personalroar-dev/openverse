@@ -1,0 +1,18 @@
+<%- include('_header') %>
+<h1 class="page-title">Communities</h1>
+<% if (user) { %><a class="button" href="/communities/new">Create</a><% } %>
+<% if (followed.length > 0) { %>
+<h2 class="section-title">Following</h2>
+<ul class="community-list">
+	<% followed.forEach(function (community) { %>
+	<li><a href="/titles/<%= community.id %>"><%= community.name %></a></li>
+	<% }); %>
+</ul>
+<% } %>
+<h2 class="section-title">All</h2>
+<ul class="community-list">
+	<% communities.forEach(function (community) { %>
+	<li><a href="/titles/<%= community.id %>"><%= community.name %></a></li>
+	<% }); %>
+</ul>
+<%- include('_footer') %>

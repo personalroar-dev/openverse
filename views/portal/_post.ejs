@@ -1,0 +1,31 @@
+<div class="post" id="post-<%= post.id %>">
+	<div class="post-author">
+		<a href="/users/<%= post.pid %>">
+			<img class="mii" src="<%= post.mii_face_url || '/img/mii-placeholder.png' %>" alt="">
+			<span class="screen-name"><%= post.screen_name %></span>
+		</a>
+	</div>
+	<div class="post-main">
+		<div class="post-meta">
+			<a href="/titles/<%= post.community_id %>"><%= post.community_name %></a>
+			<span class="dot">&middot;</span>
+			<span class="timestamp"><%= new Date(post.created_at).toISOString().replace('T', ' ').slice(0, 16) %></span>
+			<% if (post.platform_id === 1) { %><span class="platform-tag">3DS</span><% } else { %><span class="platform-tag">Wii U</span><% } %>
+		</div>
+		<% if (post.topic_tag) { %><div class="topic-tag"><%= post.topic_tag %></div><% } %>
+		<% if (post.is_spoiler) { %>
+		<div class="spoiler" onclick="revealSpoiler(this)">Spoiler &ndash; touch to show</div>
+		<div class="post-body hidden"><%= post.body %></div>
+		<% } else { %>
+		<div class="post-body"><%= post.body %></div>
+		<% } %>
+		<% if (post.painting) { %><img class="painting" src="<%= post.painting %>" alt="drawing"><% } %>
+		<% if (post.screenshot) { %><img class="screenshot" src="<%= post.screenshot %>" alt="screenshot"><% } %>
+		<div class="post-actions">
+			<button class="yeah-button" data-post="<%= post.id %>" onclick="toggleYeah(this)">
+				Yeah! <span class="yeah-count"><%= post.empathy_count %></span>
+			</button>
+			<a class="reply-link" href="/posts/<%= post.id %>">Comments (<%= post.reply_count %>)</a>
+		</div>
+	</div>
+</div>

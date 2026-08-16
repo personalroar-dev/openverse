@@ -1,0 +1,14 @@
+<%- include('_header') %>
+<h1 class="page-title"><%= title %></h1>
+<% if (guest) { %>
+<p class="notice">You are browsing as a guest. Link a Nintendo Network ID on this console to post.</p>
+<% } else if (typeof isFallbackFeed !== 'undefined' && isFallbackFeed) { %>
+<p class="notice">Follow some communities and users to fill this feed. Showing recent posts for now.</p>
+<% } %>
+<% if (posts.length === 0) { %>
+<p class="empty">No posts yet. Be the first one!</p>
+<% } %>
+<% posts.forEach(function (post) { %>
+	<%- include('_post', { post: post }) %>
+<% }); %>
+<%- include('_footer') %>

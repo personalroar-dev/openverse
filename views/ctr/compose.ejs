@@ -1,0 +1,23 @@
+<%- include('_header') %>
+<h1 class="page-title"><%= title %></h1>
+<% if (typeof error === 'string') { %><p class="notice error"><%= error %></p><% } %>
+<form class="compose" method="post" action="<%= replyTo ? '/posts/' + replyTo.id + '/replies' : '/titles/' + community.id + '/posts' %>">
+	<textarea name="body" rows="4" maxlength="2000"></textarea>
+	<div class="compose-row">
+		<label for="feeling">Feeling</label>
+		<select id="feeling" name="feeling_id">
+			<option value="0">Normal</option>
+			<option value="1">Happy</option>
+			<option value="2">Like</option>
+			<option value="3">Surprised</option>
+			<option value="4">Frustrated</option>
+			<option value="5">Puzzled</option>
+		</select>
+	</div>
+	<div class="compose-row">
+		<label for="spoiler">Spoiler</label>
+		<input id="spoiler" type="checkbox" name="spoiler" value="1">
+	</div>
+	<button class="button primary" type="submit">Post</button>
+</form>
+<%- include('_footer') %>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=854">
+<title><%= typeof title === 'string' ? title : 'Openverse' %></title>
+<link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+<div id="header">
+	<a class="header-logo" href="/">Openverse</a>
+	<ul class="header-nav">
+		<li><a href="/">Activity</a></li>
+		<li><a href="/communities">Communities</a></li>
+		<% if (user) { %>
+		<li><a href="/users/<%= user.pid %>">My Profile</a></li>
+		<li><a href="/settings">Settings</a></li>
+		<% } %>
+	</ul>
+	<div class="header-user">
+		<% if (user) { %>
+		<span class="header-name"><%= user.screen_name %></span>
+		<% } else { %>
+		<span class="header-name header-guest">Guest</span>
+		<% } %>
+	</div>
+</div>
+<div id="content">

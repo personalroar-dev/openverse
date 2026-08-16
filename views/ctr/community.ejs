@@ -1,0 +1,24 @@
+<%- include('_header') %>
+<h1 class="page-title"><%= community.name %></h1>
+<p class="community-desc"><%= community.description %></p>
+<p class="community-stats"><%= followerCount %> followers</p>
+<% if (user) { %>
+<button class="button follow-button" data-community="<%= community.id %>" onclick="toggleCommunityFollow(this)"><%= following ? 'Unfollow' : 'Follow' %></button>
+<a class="button primary" href="/titles/<%= community.id %>/new">New Post</a>
+<% } %>
+<ul class="tabs">
+	<li<%= hot ? '' : ' class="active"' %>><a href="/titles/<%= community.id %>">Newest</a></li>
+	<li<%= hot ? ' class="active"' : '' %>><a href="/titles/<%= community.id %>?sort=hot">Popular</a></li>
+</ul>
+<% if (subCommunities.length > 0) { %>
+<ul class="community-list sub">
+	<% subCommunities.forEach(function (sub) { %>
+	<li><a href="/titles/<%= sub.id %>"><%= sub.name %></a></li>
+	<% }); %>
+</ul>
+<% } %>
+<% if (posts.length === 0) { %><p class="empty">No posts yet.</p><% } %>
+<% posts.forEach(function (post) { %>
+	<%- include('_post', { post: post }) %>
+<% }); %>
+<%- include('_footer') %>
